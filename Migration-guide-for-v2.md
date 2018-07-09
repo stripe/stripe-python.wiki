@@ -21,7 +21,7 @@ Some older deprecated methods have been removed:
 | `Customer.charges()` | `Charge.list(customer=...)` |
 | `Customer.update_subscription()` | `Subscription.update()` |
 | `Customer.cancel_subscription()` | `Subscription.cancel()` |
-| `Recipient.transfers()` | `Transfer.list(recipient=...) |
+| `Recipient.transfers()` | `Transfer.list(recipient=...)` |
 
 ### Deprecated arguments
 

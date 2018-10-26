@@ -30,6 +30,3 @@ Some older deprecated methods have been removed:
 ### Source detachment exception
 
 In v1.x, trying to detach a source that is not currently attached to a customer would raise a `NotImplementedError` exception. In v2.x, a `stripe.error.InvalidRequestError` exception is raised instead.
-
-
-Editing again

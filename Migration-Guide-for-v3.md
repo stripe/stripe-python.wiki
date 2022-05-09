@@ -1,6 +1,6 @@
 ## Changes in this major version
 
-* This release includes support for the new [Orders API](https://site-admin.stripe.com/docs/orders), which replaces the legacy Orders API. 
+* This release includes support for the new [Orders API](https://stripe.com/docs/orders), which replaces the legacy Orders API. 
   * We deprecated the legacy Orders API in October 2019 as it does not work with [Strong Customer Authentication](https://stripe.com/docs/strong-customer-authentication).
   * If you are a user of the legacy Orders API, if you are logged into stripe.com, you will be able to view information about the legacy Orders API in the [documentation](https://stripe.com/docs/orders/guide) and [API Reference](https://stripe.com/docs/api/orders_legacy)
   * If you are a user of the legacy Orders API, we recommend you upgrade to the [new API](https://stripe.com/docs/orders). However as of 2022-05-09, the new Orders API does not yet support Order returns.

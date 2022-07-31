@@ -29,7 +29,7 @@
   ```
 
 
-### ⚠️ Changed
+## ⚠️ Changed
 - To be consistent with other resource methods, `ApplicationFee.refund` returns an instance of `ApplicationFee` and doesn't mutate the instance of `ApplicationFee`.
    To revert to old behavior: 
   ```python

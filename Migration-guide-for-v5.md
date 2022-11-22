@@ -17,6 +17,16 @@
   # After
   stripe.Customer.modify("cus_123", email="example@test.com")
    ```
+  If you were using `save` to unset a parameter by assigning it `None`, when switching to `modify` please assign the parameter to an empty string `""` to preserve the previous behavior.
+  ```python
+  # before
+  customer = stripe.Customer.retrieve("cus_123")
+  customer.description = None
+  customer.save()
+  
+  # after
+  stripe.Customer.modify("cus_123", description = "")
+  ```
 
 ## ⚠️ Removed
 - Removed `Orders` resource.

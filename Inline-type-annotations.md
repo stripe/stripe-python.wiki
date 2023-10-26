@@ -27,18 +27,18 @@ were very lenient.
 
 ## Causes of type errors
 
-If you upgrade to or beyond v7.1.0 and see new errors, they may fall into these categories:
+If you upgrade to or beyond v7.1.0 and see new errors, this may
 
-* **Does your integration have a real issue**?
+* ** Your integration may have a logic error**.
     Perhaps you have a typo in a field name, or are using a value incorrectly? Alerting you to mistaken code is
     the main value proposition of types. This is the welcome kind of type error.
 
-* **Is your integration old or non-standard?**. 
+* **Your integration may be old or non-standard**. 
     The type annotations in stripe-python correspond to the most recent API version (at the time of release). By default, `stripe-python` uses this version when it sends requests. But if you are overriding the default and specifying a specific version other than the libraries, or if your webhooks are configured to older api versions, the types in the library might not agree with the types you experience at runtime. A mismatch can also happen if you are using undocumented fields. Perhaps you are enrolled in a beta program that gives you access to fields that aren't public yet.
 
     The best option for resolving type errors in this category is to upgrade your integration to use the latest API version, or see if a documented alternative exists. If not, you can suppress the errors with a comment like `# type: ignore`.
 
-* **Does your type checker demand additional proof?**
+* **Your type checker may require additional proof of safety**
 
     For example, suppose you have code like
     ```python
@@ -69,12 +69,12 @@ If you upgrade to or beyond v7.1.0 and see new errors, they may fall into these 
 
 The easiest way to suppress type errors is with a comment like `# type: ignore` as demonstrated, but wholesale error suppression is kind of a blunt instrument. If you use the Pyright type checker, you can comment `# pyright: ignore[specificDiagnostic]` to more specifically suppress any of the particular [error categories](https://github.com/microsoft/pyright/blob/main/docs/configuration.md#type-check-diagnostics-settings) that pyright features.
 
-If you don't like some of stripe-python's types, instead of suppressing them you can override them by writing your own [stub .pyi files](https://peps.python.org/pep-0484/#stub-files) for stripe-python. (If you use Pyright, you can put them under `typings/stripe` and they should get picked up by default. If you use MyPy you have to add the path where they are located to the MYPYPATH environment variable, see [PEP 561](https://peps.python.org/pep-0561/#type-checker-module-resolution-order). Writing stubs isn't as easy as writing suppression comments, but it does allow for greater type safety, if your types are accurate.
+If you wish to change some of stripe-python's types (to reflect undocumented APIs, an older version, or to describe your particular usage better), instead of suppressing them you can override them by writing your own [stub .pyi files](https://peps.python.org/pep-0484/#stub-files) for stripe-python. (If you use Pyright, you can put them under `typings/stripe` and they should get picked up by default. If you use MyPy you have to add the path where they are located to the MYPYPATH environment variable, see [PEP 561](https://peps.python.org/pep-0561/#type-checker-module-resolution-order). Writing stubs isn't as easy as writing suppression comments, but it does allow for greater type safety, if your types are accurate.
 
-If you prefer the old, lenient stubs vs. the new inline type annotations, if you `pip install types-stripe`, this will install the [pypi stubs package](https://pypi.org/project/types-stripe/). This package contains the same stubs that are present in the Typeshed repository, but installing them explicitly as a package will give them a higher precedence than the inline types (see [PEP 561](https://peps.python.org/pep-0561/#type-checker-module-resolution-order)). This is only a temporary measure, though. Typeshed stubs are typically removed [six months after a package gains inline type annotations](https://github.com/python/typeshed/blob/main/CONTRIBUTING.md#third-party-library-removal-policy).
+If you prefer the old, lenient stubs vs. the new inline type annotations, run `pip install types-stripe` to install the [pypi stubs package](https://pypi.org/project/types-stripe/). This package contains the same stubs that are present in the Typeshed repository, but installing them explicitly as a package will give them a higher precedence than the inline types (see [PEP 561](https://peps.python.org/pep-0561/#type-checker-module-resolution-order)). This is only a temporary measure, though. Typeshed stubs are typically removed [six months after a package gains inline type annotations](https://github.com/python/typeshed/blob/main/CONTRIBUTING.md#third-party-library-removal-policy).
 
 ## Versioning Policy
 
-While stripe-python follows semantic versioning, our semantic versions describe the *runtime behavior* of the library alone. Our *type annotations are not reflected in the semantic version*. That is, upgrading to a new minor version of stripe-python might result in your type checker producing a type error that it didn't before. You can use a `~=x.x` or `x.x.*` [version specifier](https://peps.python.org/pep-0440/#examples) in your `requirements.txt` to constrain `pip` to a certain minor range of `stripe-python`.
+We release type changes in minor releases. While stripe-python follows semantic versioning, our semantic versions describe the *runtime behavior* of the library alone. Our *type annotations are not reflected in the semantic version*. That is, upgrading to a new minor version of stripe-python might result in your type checker producing a type error that it didn't before. You can use a `~=x.x` or `x.x.*` [version specifier](https://peps.python.org/pep-0440/#examples) in your `requirements.txt` to constrain `pip` to a certain minor range of `stripe-python`.
 
 This is similar to the versioning policy we established for our [Typescript types](https://github.com/stripe/stripe-node/blob/master/README.md#typescript-and-the-stripe-node-versioning-policy), and we are very open to feedback. Please open a [Github issue](https://github.com/stripe/stripe-python/issues/new?assignees=&labels=feature-request&projects=&template=feature_request.yml) if you have thoughts!

@@ -67,7 +67,7 @@ If you upgrade to or beyond v7.1.0 and see new errors, there are several possibl
 
 
     One thing to note, methods are typed using `Unpack[TypedDict[...]]`. This works well if you are providing all parameters to the method inline, but if you wish to define the params dict separately and then spread that into the method, you may need to give the type checker a hint. For example, 
-    ```
+    ```python
     # no error
     cus = stripe.Customer.create(email="monty@python.org")
 

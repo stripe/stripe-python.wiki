@@ -27,7 +27,7 @@ were very lenient.
 
 ## Causes of type errors
 
-If you upgrade to or beyond v7.1.0 and see new errors, this may
+If you upgrade to or beyond v7.1.0 and see new errors, there are several possible causes
 
 * ** Your integration may have a logic error**.
     Perhaps you have a typo in a field name, or are using a value incorrectly? Alerting you to mistaken code is
@@ -69,7 +69,7 @@ If you upgrade to or beyond v7.1.0 and see new errors, this may
 
 The easiest way to suppress type errors is with a comment like `# type: ignore` as demonstrated, but wholesale error suppression is kind of a blunt instrument. If you use the Pyright type checker, you can comment `# pyright: ignore[specificDiagnostic]` to more specifically suppress any of the particular [error categories](https://github.com/microsoft/pyright/blob/main/docs/configuration.md#type-check-diagnostics-settings) that pyright features.
 
-If you wish to change some of stripe-python's types (to reflect undocumented APIs, an older version, or to describe your particular usage better), instead of suppressing them you can override them by writing your own [stub .pyi files](https://peps.python.org/pep-0484/#stub-files) for stripe-python. (If you use Pyright, you can put them under `typings/stripe` and they should get picked up by default. If you use MyPy you have to add the path where they are located to the MYPYPATH environment variable, see [PEP 561](https://peps.python.org/pep-0561/#type-checker-module-resolution-order). Writing stubs isn't as easy as writing suppression comments, but it does allow for greater type safety, if your types are accurate.
+If you wish to change some of stripe-python's types to better describe your usage, instead of suppressing them you can override them by writing your own [stub .pyi files](https://peps.python.org/pep-0484/#stub-files) for stripe-python. (If you use Pyright, you can put them under `typings/stripe` and they should get picked up by default. If you use MyPy you have to add the path where they are located to the MYPYPATH environment variable, see [PEP 561](https://peps.python.org/pep-0561/#type-checker-module-resolution-order). Writing stubs isn't as easy as writing suppression comments, but it does allow for greater type safety, if your types are accurate.
 
 If you prefer the old, lenient stubs vs. the new inline type annotations, run `pip install types-stripe` to install the [pypi stubs package](https://pypi.org/project/types-stripe/). This package contains the same stubs that are present in the Typeshed repository, but installing them explicitly as a package will give them a higher precedence than the inline types (see [PEP 561](https://peps.python.org/pep-0561/#type-checker-module-resolution-order)). This is only a temporary measure, though. Typeshed stubs are typically removed [six months after a package gains inline type annotations](https://github.com/python/typeshed/blob/main/CONTRIBUTING.md#third-party-library-removal-policy).
 

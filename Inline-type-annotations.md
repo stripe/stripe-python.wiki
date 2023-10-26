@@ -65,6 +65,21 @@ If you upgrade to or beyond v7.1.0 and see new errors, there are several possibl
     print_email(cus.email)  # type: ignore
     ```
 
+
+    One thing to note, methods are typed using `Unpack[TypedDict[...]]`. This works well if you are providing all parameters to the method inline, but if you wish to define the params dict separately and then spread that into the method, you may need to give the type checker a hint. For example, 
+    ```
+    # no error
+    cus = stripe.Customer.create(email="monty@python.org")
+
+    # type error
+    params = {"email": "monty@python.org"}
+    cus = stripe.Customer.create(**params)
+
+    # no error
+    params: stripe.Customer.CreateParams = {"email": "monty@python.org"}
+    cus = stripe.Customer.create(**params)
+    ```
+
 ## Suppressing type errors
 
 The easiest way to suppress type errors is with a comment like `# type: ignore` as demonstrated, but wholesale error suppression is kind of a blunt instrument. If you use the Pyright type checker, you can comment `# pyright: ignore[specificDiagnostic]` to more specifically suppress any of the particular [error categories](https://github.com/microsoft/pyright/blob/main/docs/configuration.md#type-check-diagnostics-settings) that pyright features.

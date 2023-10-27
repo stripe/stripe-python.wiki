@@ -1,4 +1,4 @@
-# (Draft, not yet released) Migration guide: inline type annotations
+# Migration guide: inline type annotations
 
 ## Summary
 In stripe-python v7.1.0, we enabled inline type annotations. These annotations

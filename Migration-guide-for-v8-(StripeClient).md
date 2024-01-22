@@ -4,7 +4,7 @@
 Introduces `StripeClient` and the service-based call pattern. This new interface allows you to easily call Stripe APIs and has several benefits over the existing resource-based pattern:
 
 * No global config: you can simultaneously use multiple clients with different configuration options (such as API keys)
-* No static methods for easier mocking.
+* No static methods for easier mocking
 
 To migrate from a resource-based to service-based pattern:
 1. Initialize a `StripeClient` instance.
@@ -39,7 +39,7 @@ To migrate from a resource-based to service-based pattern:
    )
    ```
 
-2. Convert class resource method calls to `StripeClient` calls. On resource-based calls, request parameters and request options were each individually passed in as a mix of positional and keyword arguments. But for service-base calls, request parameters and request options are passed in as separate dictionary arguments.
+2. Convert resource method calls to `StripeClient` calls. On resource-based calls, request parameters and request options were each individually passed in as a mix of positional and keyword arguments. But for service-base calls, request parameters and request options are passed in as separate dictionary arguments.
 
    **Before**
    ```python
@@ -50,18 +50,7 @@ To migrate from a resource-based to service-based pattern:
    ```python
    customer = client.customers.create(params={"email": "jenny.rosen@example.com"}, options={"stripe_account": "acct_123"})
    ```
-3. Convert instance resource method calls to `StripeClient` calls. As with class calls, request parameters and request options become separate dictionary arguments in the service-based pattern.
-
-   **Before**
-   ```python
-   stripe.Customer.delete("cus_123")
-   ```
-
-   **After**
-   ```python
-   client.customers.delete("cus_123")
-    ```
-4. Convert nested resource operations to `StripeClient` calls. As with class and instance calls, request parameters and request options become separate dictionary arguments in the service-based pattern.
+3. Convert _nested_ resource operations to `StripeClient` calls. As with class and instance calls, request parameters and request options become separate dictionary arguments in the service-based pattern.
 
    **Before**
    ```python

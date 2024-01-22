@@ -4,7 +4,6 @@
 Introduces `StripeClient` and the service-based call pattern. This new interface allows you to easily call Stripe APIs and has several benefits over the existing resource-based pattern:
 
 * No global config: you can simultaneously use multiple clients with different configuration options (such as API keys)
-* No extra API calls. All API endpoints can be accessed with a single method call. You don't have to call `retrieve` before doing a `modify`.
 * No static methods for easier mocking.
 
 To migrate from a resource-based to service-based pattern:

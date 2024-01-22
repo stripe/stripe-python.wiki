@@ -54,13 +54,12 @@ To migrate from a resource-based to service-based pattern:
 
    **Before**
    ```python
-   customer = stripe.Customer.retrieve("cus_123", options={});
-   customer.delete();
+   stripe.Customer.delete("cus_123")
    ```
 
    **After**
    ```python
-   client.customers.delete("cus_123");
+   client.customers.delete("cus_123")
     ```
 4. Convert nested resource operations to `StripeClient` calls. As with class and instance calls, request parameters and request options become separate dictionary arguments in the service-based pattern.
 

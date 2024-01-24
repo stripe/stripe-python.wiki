@@ -126,3 +126,9 @@ stripe.Customer.create(
 * ⚠️ Remove `api_base` and `api_version` attributes on `APIRequestor`
 * ⚠️ Remove `util.read_special_variable()` utility method (importing directly from `stripe.util` is deprecated as of [v7.8.0](https://github.com/stripe/stripe-python/blob/master/CHANGELOG.md#780---2023-12-07))
 * ⚠️ Remove `APIRequestor.interpret_response()` and `APIRequestor.interpret_streaming_response()` - these are now private methods.
+* ⚠️ Remove `APIRequestor.format_app_info()`. This method was intended for internal stripe-python use only.
+* ⚠️ Remove `StripeError.construct_error_object()`. This method was intended for internal stripe-python use only.
+* ⚠️ Remove `ListObject.empty_list()`. This method was intended for internal stripe-python use only.
+* ⚠️ Remove `SearchResultObject.empty_search_result()`. This method was intended for internal stripe-python use only.
+* ⚠️ Remove `StripeObject.ReprJSONEncoder`. This class was intended for internal stripe-python use only.
+* ⚠️ Remove `StripeObject.api_base`. This property was defunct and returned `None`.

@@ -112,21 +112,12 @@ stripe.Customer.create(
 )
 ```
 * ⚠️ Methods that turn a response stream (`Quote.pdf`) now returns a single value of type `StripeResponseStream` instead of a tuple containing `(StripeResponseStream, api_key)`.
-* ⚠️ `APIRequestor.request()` and `APIRequestor.request_stream()` parameter changes:
-    * Remove `headers` positional parameter
-    * Add optional `options` positional parameter
-    * Add required `base_address` and `api_mode` keyword-only parameter
-* ⚠️ Update `APIRequestor.request()` to return a `StripeObject` (previously `Tuple[StripeResponse, str]`)
-* ⚠️ Update `APIRequestor.request_stream()` to return a `StripeResponseStream` (previously `Tuple[StripeStreamResponse, str]`)
-* ⚠️ `APIRequestor.request_headers()` parameters list changed from ` def request_headers(self, api_key, method)` to `def request_headers(self, method, options: RequestOptions)`. Please migrate any existing calls by passing in an API key via a `RequestOptions` dict: `self.request_headers(method, {"api_key": api_key})`.
+* ⚠️ Removed public access to `APIRequestor`. `APIRequestor`'s main use is internal, and we don't have a good understanding of its external use cases. We had to make several breaking changes to its interface as part of this update, so rather than leaving it public we made it private. If you have a use case for `APIRequestor`, please open up a Github issue describing it. We'd rather you rely on something specifically designed for your use case than having to reach into the library's internals.
 
 
 ### ⚠️ Removed
 * ⚠️ Remove `api_version` from `File.create` parameters. Please use `stripe_version` instead.
-* ⚠️ Remove `api_base` and `api_version` attributes on `APIRequestor`
 * ⚠️ Remove `util.read_special_variable()` utility method (importing directly from `stripe.util` is deprecated as of [v7.8.0](https://github.com/stripe/stripe-python/blob/master/CHANGELOG.md#780---2023-12-07))
-* ⚠️ Remove `APIRequestor.interpret_response()` and `APIRequestor.interpret_streaming_response()` - these are now private methods.
-* ⚠️ Remove `APIRequestor.format_app_info()`. This method was intended for internal stripe-python use only.
 * ⚠️ Remove `StripeError.construct_error_object()`. This method was intended for internal stripe-python use only.
 * ⚠️ Remove `ListObject.empty_list()`. This method was intended for internal stripe-python use only.
 * ⚠️ Remove `SearchResultObject.empty_search_result()`. This method was intended for internal stripe-python use only.

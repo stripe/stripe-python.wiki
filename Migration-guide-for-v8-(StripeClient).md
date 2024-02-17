@@ -50,7 +50,26 @@ To migrate from a resource-based to service-based pattern:
    ```python
    customer = client.customers.create(params={"email": "jenny.rosen@example.com"}, options={"stripe_account": "acct_123"})
    ```
-3. Convert _nested_ resource operations to `StripeClient` calls. As with class and instance calls, request parameters and request options become separate dictionary arguments in the service-based pattern.
+2. When using one of our Update APIs, the StripeClient version is called `update()` instead of `modify()`
+
+   **Before**
+   ```python
+   customer = stripe.Customer.modify(
+     "cus_123",
+     description="new description",
+   )
+   ```
+
+   **After**
+   ```python
+   customer = client.customers.update(
+     "cus_123",
+     params={
+       "description": "new description",
+     }
+   )
+   ```
+4. Convert _nested_ resource operations to `StripeClient` calls. As with class and instance calls, request parameters and request options become separate dictionary arguments in the service-based pattern.
 
    **Before**
    ```python
@@ -69,7 +88,7 @@ To migrate from a resource-based to service-based pattern:
      options={"stripe_version": "2022-11-15"},
    );
    ```
-5. To construct a webhook event, use the `StripeClient.construct_event()` method:
+6. To construct a webhook event, use the `StripeClient.construct_event()` method:
 
    **Before**
    ```python
@@ -84,7 +103,6 @@ To migrate from a resource-based to service-based pattern:
      payload, sig_header, secret
    )
    ```
-
 ## Changelog
 
 "⚠️" symbol highlights breaking changes

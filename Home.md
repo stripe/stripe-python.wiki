@@ -1,10 +1,25 @@
 Welcome to the stripe-python wiki!
 
-### Migration guides for newer major versions  
-   * [Migration guide for v8 (StripeClient)](wiki/Migration-guide-for-v8-(StripeClient))
-   * [Migration guide for v7](wiki/Migration-guide-for-v7)  
-   * [Migration guide for v6](wiki/Migration-guide-for-v6)  
-   * [Migration guide for v5](wiki/Migration-guide-for-v5)  
-   * [Migration guide for v4](wiki/Migration-guide-for-v4)  
-   * [Migration Guide for v3](wiki/Migration-Guide-for-v3)  
-   * [Migration guide for v2](wiki/Migration-guide-for-v2)  
+Every time there is a breaking change in the Stripe API, they are shipped under a new API version.
+From  version 6 onwards, the stripe-python SDK will use the Stripe API version that is latest at the time of the SDK release. 
+Therefore we will release a new major version of the stripe-python SDK every time a new API version is released.
+
+Below is a list of major versions of the stripe-python SDK (from Aug 2023 onwards) and the API version they map to along with the changelog you should carefully read while upgrading. We may link to the migration guide instead of the changelog if it is more readable or the changes are more extensive and need more guidance to follow through.
+
+Major version | API Version | Changelog
+-----|----|-----
+9 | 2024-04-10 | [Changelog for v9](https://github.com/stripe/stripe-python/blob/master/CHANGELOG.md#900---2024-04-10)
+8 | 2023-10-16 | [Migration guide for v8 (StripeClient)](https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v8-(StripeClient))
+7 | 2023-10-16 | [Changelog for v7](https://github.com/stripe/stripe-python/blob/master/CHANGELOG.md#700---2023-10-16)
+6 | 2023-08-16 | [Migration guide for v6](https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v6)
+
+Below are the changelog/migration guides for previous major versions of the stripe-python SDK
+
+Major version | Changelog
+------|-----
+5 | [Migration guide for v5](https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v5)
+4 | [Migration guide for v4](https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v4)
+3 | [Migration guide for v3](https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v3)
+2 | [Migration guide for v2](https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v2)
+
+

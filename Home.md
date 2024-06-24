@@ -8,6 +8,7 @@ Below is a list of major versions of the stripe-python SDK (from Aug 2023 onward
 
 Major version | API Version | Changelog
 -----|----|-----
+10 | 2024-06-20 | [Changelog for v10](https://github.com/stripe/stripe-python/blob/master/CHANGELOG.md#1000---2024-06-24)
 9 | 2024-04-10 | [Changelog for v9](https://github.com/stripe/stripe-python/blob/master/CHANGELOG.md#900---2024-04-10)
 8 | 2023-10-16 | [Migration guide for v8 (StripeClient)](https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v8-(StripeClient))
 7 | 2023-10-16 | [Changelog for v7](https://github.com/stripe/stripe-python/blob/master/CHANGELOG.md#700---2023-10-16)

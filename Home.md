@@ -14,7 +14,7 @@ Major version | API Version | Changelog
 7 | 2023-10-16 | [Changelog for v7](https://github.com/stripe/stripe-python/blob/master/CHANGELOG.md#700---2023-10-16)
 6 | 2023-08-16 | [Migration guide for v6](https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v6)
 
-Below are the changelog/migration guides for previous major versions of the stripe-python SDK
+Below are the changelog/migration guides for previous major versions of the stripe-python SDK where your default API version would be used unless you passed a specific API version yourself.
 
 Major version | Changelog
 ------|-----

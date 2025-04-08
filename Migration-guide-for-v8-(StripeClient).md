@@ -6,6 +6,8 @@ Introduces `StripeClient` and the service-based call pattern. This new interface
 * No global config: you can simultaneously use multiple clients with different configuration options (such as API keys)
 * No static methods for easier mocking
 
+While there are no plans yet to completely remove the previous resource-based call pattern, it will be deprecated soon and new API endpoints will be supported only in the new pattern. We strongly recommend migrating to the new service-based pattern as you begin to use new APIs. This will help you avoid mixing the two patterns in your integration, which can lead to confusion as you maintain your code.
+
 To migrate from a resource-based to service-based pattern:
 1. Initialize a `StripeClient` instance.
 

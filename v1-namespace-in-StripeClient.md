@@ -1,0 +1,1 @@
+Placeholder for all things v1 namespace in StripeClient

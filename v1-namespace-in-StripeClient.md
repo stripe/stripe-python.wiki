@@ -1,4 +1,4 @@
-In September 2024, Stripe introduced APIs in a new v2 namespace (e.g. `/v2/core/eventdestinations`). These APIs follow new paradigms for authentication, request serialization, idempotency, and pagination, that differentiate them from the ones in the v1 namespace (e.g. `/v1/customers`). See [API v2 overview](https://docs.stripe.com/api-v2-overview) for more details. 
+In September 2024, Stripe introduced APIs in a new v2 namespace (e.g. `/v2/core/event_destinations`). These APIs follow new paradigms for authentication, request serialization, idempotency, and pagination, that differentiate them from the ones in the v1 namespace (e.g. `/v1/customers`). See [API v2 overview](https://docs.stripe.com/api-v2-overview) for more details. 
 
 While the APIs in the `v2` namespace were surfaced in the SDKs via a corresponding `v2` namespace in the `StripeClient` class, no changes were made at the time to existing APIs in the SDKs. We have since realized the importance of being able to clearly distinguish the two kinds of APIs due to the semantic differences between them. 
 

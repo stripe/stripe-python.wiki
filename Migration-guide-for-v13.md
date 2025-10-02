@@ -6,6 +6,10 @@ The new API version comes with a quite a few breaking changes, most notably:
 * V2 Events: We've overhauled how V2 Events are handled in the SDK, and moved them under `v2.core` folder to mirror the API. This approach should provide a lot more information at authoring and compile time, leading to more robust integrations. As part of this process, there are a number of changes to be aware of. The changelog has explicit details of breaking changes, and an [example](https://github.com/stripe/stripe-python/blob/62987d662e58a502f4b10633dcbaae167d1562bf/examples/event_notification_webhook_handler.py) for how to use our new events pattern is available.
 * Drop support for Python 3.6: We have published a new [language support policy](https://docs.stripe.com/sdks/versioning?lang=python#stripe-sdk-language-version-support-policy) and dropped support for Python 3.6. A schedule for future deprecations has also been provided. 
 
+Please review our [API changelog for 2025-09-30.clover](https://docs.stripe.com/changelog/clover#2025-09-30.clover) to understand all the breaking changes to the Stripe API, the reasons behind them and potential alternatives.
+
+The [Python SDK specific changelog for v13](https://github.com/stripe/stripe-python/blob/master/CHANGELOG.md#1300---2025-09-30) will have the corresponding changes in the SDKs as well as SDK specific breaking changes.
+
 ## Parameter type unification
 
 Resource and service parameters [have been unified](https://github.com/stripe/stripe-python/pull/1596) to increase consistency and decrease package size in this major.
@@ -51,6 +55,3 @@ client.v1.customers.create(params)
 
 ```
 
-Please review our [API changelog for 2025-09-30.clover](https://docs.stripe.com/changelog/clover#2025-09-30.clover) to understand all the breaking changes to the Stripe API, the reasons behind them and potential alternatives.
-
-The [Python SDK specific changelog for v13](https://github.com/stripe/stripe-python/blob/master/CHANGELOG.md#1300---2025-09-30) will have the corresponding changes in the SDKs as well as SDK specific breaking changes.

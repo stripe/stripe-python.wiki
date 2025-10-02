@@ -32,7 +32,7 @@ If you use parameter types directly, you will need to update your imports. For e
 ```python
 ## Before
 from stripe import StripeClient
-from stripe._customer_service import CustomerService
+from stripe import CustomerService
 
 client = StripeClient(API_KEY)
 params: CustomerService.CreateParams = {

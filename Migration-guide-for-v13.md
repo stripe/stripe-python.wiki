@@ -15,7 +15,7 @@ The [Python SDK specific changelog for v13](https://github.com/stripe/stripe-pyt
 Resource and service parameters [have been unified](https://github.com/stripe/stripe-python/pull/1596) to increase consistency and decrease package size in this major.
 Parameters in resources and services have been moved to the `stripe.params` package, prefixed with the relevant resource/service and method name.
 
-For example, `stripe..CustomerService.CreateParams` is now `stripe.params.CustomerCreateParams`. Namespaced parameters can be found in their respective namespace, such as `stripe.params.checkout.SessionCreateParams`.
+For example, `stripe.CustomerService.CreateParams` is now `stripe.params.CustomerCreateParams`. Namespaced parameters can be found in their respective namespace, such as `stripe.params.checkout.SessionCreateParams`.
 There are no changes necessary if you do not reference parameter types directly when making requests, like so:
 
 ```python

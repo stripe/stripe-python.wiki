@@ -14,7 +14,76 @@ Note that Python 3.9 support will be dropped in March 2027. Please make plans to
 
 ## `StripeObject` no longer inherits from `dict`
 
-TKTK
+`StripeObject` — the base class for all Stripe API resources — no longer inherits from `dict`. Previously, every Stripe object was also a Python dictionary, which meant `dict` methods like `.get()`, `.keys()`, `.values()`, and `.items()` were available on every resource. This caused persistent confusion because `subscription.items` returned the built-in `dict.items()` method instead of the subscription's line items.
+
+Stripe objects now store their data internally and expose it through attribute access, bracket notation, and `to_dict()`.
+
+### What still works
+
+```python
+# Attribute access — unchanged
+customer.name
+
+# Bracket notation — unchanged
+customer["name"]
+
+# Membership testing — unchanged
+"name" in customer
+
+# String representation — unchanged
+print(customer)  # still prints formatted JSON
+
+# Writing — unchanged
+customer.name = "New Name"
+customer["name"] = "New Name"
+```
+
+### What no longer works
+
+```python
+# dict methods are gone
+customer.get("name")           # AttributeError
+customer.keys()                # AttributeError
+customer.values()              # AttributeError
+customer.items()               # now returns the subscription's items (if applicable),
+                               # not dict.items()
+dict(customer)                 # empty / no longer dumps data
+for key in customer:           # no longer iterates over keys
+    ...
+```
+
+### Migrating
+
+**Use `to_dict()` to get a plain dictionary.** This method recursively converts all nested Stripe objects into native Python types:
+
+```python
+# Before
+data = dict(customer)
+for key, value in customer.items():
+    ...
+
+# After
+data = customer.to_dict()
+for key, value in customer.to_dict().items():
+    ...
+```
+
+**Replace `.get()` with attribute access or bracket notation:**
+
+```python
+# Before
+name = customer.get("name", "default")
+
+# After
+name = customer.to_dict().get("name", "default")
+# or
+name = getattr(customer, "name", "default")
+```
+
+### Removed deprecated methods
+
+- `to_dict_recursive()` — use `to_dict()` instead (it now recurses by default)
+- `stripe_id` property — use `id` instead
 
 ## Decimal fields use `Decimal` instead of `str`
 

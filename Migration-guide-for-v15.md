@@ -91,6 +91,8 @@ The v15 release of stripe-python introduces native `Decimal` support for all `de
 
 The SDK handles conversion to/from the string wire format transparently.
 
+**Note**: Amount-related fields such as `unit_amount_decimal` are still denominated in the smallest currency unit. The `_decimal` option lets you define sub-cent pricing for example. If you pass `unit_amount_decimal: 9.99` for USD it means $0.0999 USD and not $9.99 USD. Always refer to our API Reference description for the given field if unsure.
+
 ### No changes needed if you only pass values through
 
 If you read a decimal field from one Stripe object and pass it to another without manipulating it, no changes are needed.

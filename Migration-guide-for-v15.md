@@ -68,6 +68,8 @@ for key, value in customer.to_dict().items():
     ...
 ```
 
+**Note:** If you want to store the information as JSON, use `str(customer)` for example which will give you a JSON representation of the API resource as a string. If you want to use `to_dict()` first, make sure to use `.to_dict(for_json=True)` explicitly so that we properly serialize specific types such as [Decimal](https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v15#decimal-fields-use-decimal-instead-of-str) to a str or expanded resource.
+
 **Replace `.get()` with attribute access or bracket notation:**
 
 ```python

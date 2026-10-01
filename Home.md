@@ -8,6 +8,7 @@ Below is a list of major versions of the stripe-python SDK (from Aug 2023 onward
 
 Major version | API Version | Changelog
 -----|----|-----
+16 | 2026-09-30.endive | [Migration guide for v16](https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v16)
 15 | 2026-03-25.dahlia | [Migration guide for v15](https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v15)
 14 | 2025-09-30.clover | [Changelog for v14](https://github.com/stripe/stripe-python/blob/master/CHANGELOG.md#1400---2025-11-18)
 13 | 2025-09-30.clover | [Migration guide for v13](https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v13)
@@ -27,5 +28,4 @@ Major version | Changelog
 4 | [Migration guide for v4](https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v4)
 3 | [Migration guide for v3](https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v3)
 2 | [Migration guide for v2](https://github.com/stripe/stripe-python/wiki/Migration-guide-for-v2)
-
 
